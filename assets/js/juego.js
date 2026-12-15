@@ -1,4 +1,4 @@
-/* v50 · Vestime / Dress me up: minijuego para vestir a la muñeca de Sol.
+/* v51 · Vestime / Dress me up: minijuego para vestir a la muñeca de Sol.
    Personaje base nuevo (assets/img/juego/sol-base-ia.jpg, 1086 × 1448) y la ropa ya puesta sobre el cuerpo
    (assets/img/juego/puesta/*.png), sacadas de las imágenes que Sol generó con IA a partir de sus dibujos.
    Cada prenda se recortó con herramientas/juego/armar-ropa-ia.ps1 y ya tapa lo que tiene que tapar (el top blanco, el short, los pies).
@@ -22,35 +22,35 @@
     { id: 'extra', es: 'Extras', en: 'Extras' }
   ];
   var ITEMS = [
-    { id: 'babydoll', cat: 'top', es: 'Babydoll con moño', en: 'Bow babydoll', r: { mo: 3, es: 1 }, p: [['babydoll', 403, 388, 283, 285, 'top']] },
-    { id: 'corset', cat: 'top', es: 'Corset negro', en: 'Black corset', r: { di: 3, es: 1 }, p: [['corset', 457, 391, 175, 239, 'top']] },
-    { id: 'tee', cat: 'top', es: 'Baby tee pretty', en: '"pretty" baby tee', r: { cc: 3, mo: 1 }, p: [['tee', 410, 379, 270, 233, 'top']] },
-    { id: 'blazer', cat: 'top', es: 'Blazer corto', en: 'Cropped blazer', r: { pr: 3, di: 1 }, p: [['blazer', 390, 376, 313, 349, 'top']] },
-    { id: 'lunares', cat: 'top', es: 'Top de lunares', en: 'Polka dot top', r: { es: 3, cc: 1 }, p: [['lunares', 417, 387, 239, 241, 'top']] },
+    { id: 'babydoll', cat: 'top', es: 'Babydoll con moño', en: 'Bow babydoll', r: { mo: 3, es: 1 }, p: [['babydoll', 407, 391, 276, 281, 'top']] },
+    { id: 'corset', cat: 'top', es: 'Corset negro', en: 'Black corset', r: { di: 3, es: 1 }, p: [['corset', 459, 393, 171, 235, 'top']] },
+    { id: 'tee', cat: 'top', es: 'Baby tee pretty', en: '"pretty" baby tee', r: { cc: 3, mo: 1 }, p: [['tee', 414, 383, 261, 227, 'top']] },
+    { id: 'blazer', cat: 'top', es: 'Blazer corto', en: 'Cropped blazer', r: { pr: 3, di: 1 }, p: [['blazer', 394, 378, 305, 344, 'top']] },
+    { id: 'lunares', cat: 'top', es: 'Top de lunares', en: 'Polka dot top', r: { es: 3, cc: 1 }, p: [['lunares', 419, 394, 235, 232, 'top']] },
 
-    { id: 'tableada', cat: 'bottom', es: 'Mini tableada', en: 'Pleated mini', r: { es: 2, mo: 2 }, p: [['tableada', 401, 592, 293, 247, 'bottom']] },
-    { id: 'jean', cat: 'bottom', es: 'Jean oxford', en: 'Flared jeans', r: { cc: 3, pr: 1 }, p: [['jean', 401, 592, 274, 696, 'bottom']] },
-    { id: 'volados', cat: 'bottom', es: 'Falda de volados', en: 'Ruffle skirt', r: { di: 2, mo: 2 }, p: [['volados', 399, 592, 302, 509, 'bottom']] },
-    { id: 'cargo', cat: 'bottom', es: 'Cargo negro', en: 'Black cargo pants', r: { pr: 3 }, p: [['cargo', 401, 592, 270, 701, 'bottom']] },
-    { id: 'tutu', cat: 'bottom', es: 'Mini de lunares', en: 'Polka dot mini', r: { mo: 3, di: 1 }, p: [['tutu', 401, 592, 280, 256, 'bottom']] },
+    { id: 'tableada', cat: 'bottom', es: 'Mini tableada', en: 'Pleated mini', r: { es: 2, mo: 2 }, p: [['tableada', 403, 594, 284, 236, 'bottom']] },
+    { id: 'jean', cat: 'bottom', es: 'Jean oxford', en: 'Flared jeans', r: { cc: 3, pr: 1 }, p: [['jean', 403, 594, 262, 691, 'bottom']] },
+    { id: 'volados', cat: 'bottom', es: 'Falda de volados', en: 'Ruffle skirt', r: { di: 2, mo: 2 }, p: [['volados', 403, 615, 293, 457, 'bottom']] },
+    { id: 'cargo', cat: 'bottom', es: 'Cargo negro', en: 'Black cargo pants', r: { pr: 3 }, p: [['cargo', 403, 594, 265, 696, 'bottom']] },
+    { id: 'tutu', cat: 'bottom', es: 'Mini de lunares', en: 'Polka dot mini', r: { mo: 3, di: 1 }, p: [['tutu', 403, 623, 273, 221, 'bottom']] },
 
-    { id: 'botas-blancas', cat: 'shoes', es: 'Botas altas blancas', en: 'White knee boots', r: { di: 2, mo: 1 }, p: [['botas-blancas', 456, 913, 191, 424, 'shoes']] },
-    { id: 'ballerinas', cat: 'shoes', es: 'Ballerinas rosas', en: 'Pink ballet flats', r: { mo: 3 }, p: [['ballerinas', 479, 1235, 140, 102, 'shoes']] },
-    { id: 'zapatillas', cat: 'shoes', es: 'Zapatillas negras', en: 'Black high-tops', r: { cc: 2, pr: 2 }, p: [['zapatillas', 474, 1172, 151, 165, 'shoes']] },
-    { id: 'medias', cat: 'shoes', es: 'Medias y guillerminas', en: 'Socks & mary janes', r: { es: 3, mo: 1 }, p: [['medias', 464, 958, 178, 379, 'shoes']] },
-    { id: 'botas-negras', cat: 'shoes', es: 'Botas negras', en: 'Black boots', r: { pr: 2, di: 1, cc: 1 }, p: [['botas-negras', 453, 958, 197, 379, 'shoes']] },
+    { id: 'botas-blancas', cat: 'shoes', es: 'Botas altas blancas', en: 'White knee boots', r: { di: 2, mo: 1 }, p: [['botas-blancas', 459, 915, 184, 419, 'shoes']] },
+    { id: 'ballerinas', cat: 'shoes', es: 'Ballerinas rosas', en: 'Pink ballet flats', r: { mo: 3 }, p: [['ballerinas', 481, 1237, 135, 97, 'shoes']] },
+    { id: 'zapatillas', cat: 'shoes', es: 'Zapatillas negras', en: 'Black high-tops', r: { cc: 2, pr: 2 }, p: [['zapatillas', 477, 1174, 145, 160, 'shoes']] },
+    { id: 'medias', cat: 'shoes', es: 'Medias y guillerminas', en: 'Socks & mary janes', r: { es: 3, mo: 1 }, p: [['medias', 466, 960, 173, 374, 'shoes']] },
+    { id: 'botas-negras', cat: 'shoes', es: 'Botas negras', en: 'Black boots', r: { pr: 2, di: 1, cc: 1 }, p: [['botas-negras', 456, 960, 191, 374, 'shoes']] },
 
-    { id: 'hebillas', cat: 'hair', es: 'Hebillitas', en: 'Hair clips', r: { cc: 2, mo: 1 }, p: [['hebillas', 456, 234, 175, 38, 'hair']] },
-    { id: 'vincha', cat: 'hair', es: 'Vincha rosa', en: 'Pink headband', r: { mo: 2, es: 1 }, p: [['vincha', 459, 175, 167, 96, 'hair']] },
-    { id: 'mono', cat: 'hair', es: 'Moño negro', en: 'Black bow', r: { di: 2, es: 1 }, p: [['mono', 427, 155, 233, 163, 'hair']] },
-    { id: 'lily', cat: 'hair', es: 'Lily rosa', en: 'Pink lily', r: { es: 3 }, p: [['lily', 598, 212, 66, 82, 'hair']] },
-    { id: 'auris', cat: 'hair', es: 'Auriculares', en: 'Headphones', r: { pr: 2, cc: 1 }, p: [['auris', 440, 163, 211, 198, 'hair']] },
+    { id: 'hebillas', cat: 'hair', es: 'Hebillitas', en: 'Hair clips', r: { cc: 2, mo: 1 }, p: [['hebillas', 473, 235, 158, 35, 'hair']] },
+    { id: 'vincha', cat: 'hair', es: 'Vincha rosa', en: 'Pink headband', r: { mo: 2, es: 1 }, p: [['vincha', 461, 177, 163, 92, 'hair']] },
+    { id: 'mono', cat: 'hair', es: 'Moño negro', en: 'Black bow', r: { di: 2, es: 1 }, p: [['mono', 430, 158, 227, 176, 'hair']] },
+    { id: 'lily', cat: 'hair', es: 'Lily rosa', en: 'Pink lily', r: { es: 3 }, p: [['lily', 596, 215, 65, 77, 'hair']] },
+    { id: 'auris', cat: 'hair', es: 'Auriculares', en: 'Headphones', r: { pr: 2, cc: 1 }, p: [['auris', 442, 165, 206, 192, 'hair']] },
 
-    { id: 'camara', cat: 'extra', es: 'Cámara digital', en: 'Digicam', r: { cc: 4 }, p: [['camara', 378, 437, 109, 267, 'hand']] },
-    { id: 'clipboard', cat: 'extra', es: 'Clipboard y walkie', en: 'Clipboard & walkie', r: { pr: 4 }, p: [['clipboard', 370, 556, 277, 194, 'hand']] },
-    { id: 'cinta', cat: 'extra', es: 'Cinta métrica', en: 'Measuring tape', r: { es: 4 }, p: [['cinta', 470, 396, 154, 306, 'chest']] },
-    { id: 'moodboard', cat: 'extra', es: 'Cuaderno de mood', en: 'Moodboard notebook', r: { di: 4 }, p: [['moodboard', 382, 598, 135, 152, 'hand']] },
-    { id: 'lentes', cat: 'extra', es: 'Lentes y cartera', en: 'Sunglasses & bag', r: { mo: 4 }, p: [['lentes', 476, 262, 226, 463, 'hand']] }
+    { id: 'camara', cat: 'extra', es: 'Cámara digital', en: 'Digicam', r: { cc: 4 }, p: [['camara', 381, 443, 104, 259, 'hand']] },
+    { id: 'clipboard', cat: 'extra', es: 'Clipboard y walkie', en: 'Clipboard & walkie', r: { pr: 4 }, p: [['clipboard', 372, 566, 270, 182, 'hand']] },
+    { id: 'cinta', cat: 'extra', es: 'Cinta métrica', en: 'Measuring tape', r: { es: 4 }, p: [['cinta', 471, 398, 141, 302, 'chest']] },
+    { id: 'moodboard', cat: 'extra', es: 'Cuaderno de mood', en: 'Moodboard notebook', r: { di: 4 }, p: [['moodboard', 385, 600, 130, 148, 'hand']] },
+    { id: 'lentes', cat: 'extra', es: 'Lentes y cartera', en: 'Sunglasses & bag', r: { mo: 4 }, p: [['lentes', 478, 264, 221, 460, 'hand']] }
   ];
   var BY = {}; ITEMS.forEach(function (it) { BY[it.id] = it; });
   var ORDEN = ['shoes', 'bottom', 'top', 'chest', 'hair', 'hand'];
@@ -89,6 +89,46 @@
     Object.keys(pts).forEach(function (k) { if (best === null || pts[k] > pts[best] || (pts[k] === pts[best] && ultimo && BY[ultimo].r[k])) best = k; });
     return best;
   }
+  /* muñeca en HTML: cada capa es un <img> que se crea una sola vez y después sólo se muestra u oculta
+     (antes se rearmaba todo el SVG en cada toque y el celular tenía que volver a pintar todas las imágenes) */
+  function Muneca(el, vb) {
+    var v = vb.split(' ').map(Number), box = document.createElement('div'), capasImg = {};
+    box.className = 'du-doll__in'; el.appendChild(box);
+    function capa(l, z) {
+      var key = l[0], im = capasImg[key];
+      if (!im) {
+        im = new Image(); im.alt = ''; im.decoding = 'async'; im.draggable = false;
+        im.style.left = ((l[1] - v[0]) / v[2] * 100) + '%'; im.style.top = ((l[2] - v[1]) / v[3] * 100) + '%';
+        im.style.width = (l[3] / v[2] * 100) + '%'; im.style.height = (l[4] / v[3] * 100) + '%';
+        im.style.zIndex = z; im.hidden = true; im.src = IMG + key;
+        capasImg[key] = im; box.appendChild(im);
+      }
+      return im;
+    }
+    function ajustar() {   // como preserveAspectRatio slice: llena el escenario sin deformar
+      var w = el.clientWidth, h = el.clientHeight; if (!w || !h) return;
+      var s = Math.max(w / v[2], h / v[3]);
+      box.style.width = (v[2] * s) + 'px'; box.style.height = (v[3] * s) + 'px';
+    }
+    if (window.ResizeObserver) new ResizeObserver(ajustar).observe(el); else window.addEventListener('resize', ajustar);
+    ajustar();
+    var actual = {};
+    return {
+      mostrar: function (ls) {
+        var on = {};
+        ls.forEach(function (l, i) {
+          var im = capa(l, i); on[l[0]] = 1; im.style.zIndex = i;
+          if (im.hidden) {
+            if (im.complete && im.naturalWidth) im.hidden = false;
+            else im.onload = function () { if (actual[l[0]]) im.hidden = false; };   // aparece recién cuando terminó de cargar
+          }
+        });
+        actual = on;
+        Object.keys(capasImg).forEach(function (k) { if (!on[k]) capasImg[k].hidden = true; });
+      }
+    };
+  }
+
   // para revisar las posiciones (herramientas/_juego-prueba.html)
   window.duItems = ITEMS; window.duVB = VB;
   window.duMuneca = function (o) { Object.keys(puesto).forEach(function (c) { puesto[c] = (o && o[c]) || null; }); return capas(); };
@@ -110,7 +150,9 @@
     }).join('');
   }
   function cuantos() { return Object.keys(ROLES).filter(function (k) { return found[k]; }).length; }
-  doll.setAttribute('viewBox', '58 140 976 1220'); doll.setAttribute('preserveAspectRatio', 'xMidYMid slice');   // el papel del dibujo llena todo el escenario
+  var divDoll = document.createElement('div'); divDoll.className = 'du-doll'; divDoll.setAttribute('role', 'img'); divDoll.setAttribute('aria-label', doll.getAttribute('aria-label') || '');
+  doll.parentNode.replaceChild(divDoll, doll); doll = divDoll;
+  var munDoll = Muneca(doll, '58 140 976 1220'), munFace = Muneca(face, '436 140 220 260');
 
   CATS.forEach(function (c) {
     var b = document.createElement('button');
@@ -125,14 +167,13 @@
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'du-item' + (puesto[cat] === it.id ? ' is-on' : ''); b.dataset.id = it.id;
       b.setAttribute('aria-pressed', puesto[cat] === it.id); b.title = T(it);
-      b.innerHTML = '<span class="du-item__c"><img src="' + IMG + 'puesta/' + it.p[0][0] + '.png" alt=""></span><span class="du-item__n">' + T(it) + '</span>';
+      b.innerHTML = '<span class="du-item__c"><img src="' + IMG + 'mini/' + it.p[0][0] + '.png" alt="" loading="lazy" decoding="async"></span><span class="du-item__n">' + T(it) + '</span>';
       grid.appendChild(b);
     });
   }
   function pintar(pop) {
-    var s = capas();
-    doll.innerHTML = s;
-    face.innerHTML = '<svg viewBox="436 140 220 260" aria-hidden="true">' + s + '</svg>';
+    var ls = lista();
+    munDoll.mostrar(ls); munFace.mostrar(ls);
     var r = rol(), n = Object.keys(puesto).filter(function (c) { return puesto[c]; }).length;
     job.textContent = r ? T(ROLES[r]) : '?';
     count.textContent = n + ' / 5';
@@ -210,7 +251,11 @@
   // precarga de todas las capas, para que al tocar una prenda aparezca al instante
   var precarga = [];
   ITEMS.forEach(function (it) { it.p.forEach(function (p) { precarga.push('puesta/' + p[0] + '.png'); }); });
-  window.addEventListener('load', function () { precarga.forEach(function (s) { var im = new Image(); im.src = IMG + s; }); });
+  // se bajan de a una cuando la página ya está quieta, para no competir con lo que se ve
+  window.addEventListener('load', function () {
+    var i = 0, ocio = window.requestIdleCallback || function (fn) { return setTimeout(fn, 120); };
+    (function sig() { if (i >= precarga.length) return; var im = new Image(); im.decoding = 'async'; im.onload = im.onerror = function () { ocio(sig); }; im.src = IMG + precarga[i++]; })();
+  });
 
   pintarFound(); pintarTabs(); pintar();
 })();
