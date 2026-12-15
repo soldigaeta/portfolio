@@ -1718,3 +1718,42 @@ html.suave { scroll-behavior: auto; }
 .star:hover { scale: 1.4; }
 .star.is-drag { scale: 1.6; }
 @media (max-width: 1099px) { .vinyl { width: min(270px, 74vw); } }
+
+/* v44 · el disco va AL LADO del cuaderno en todos los tamaños (pedido de Sol) */
+.nb-stage .vinyl { margin: 0; }
+@media (min-width: 761px) {
+  .nb-stage { --pw: min(33vw, 430px); }
+  .nb-stage .vinyl { position: absolute; top: 50%; translate: 0 -50%; right: auto;
+    left: calc(50% + var(--pw) + 26px); width: clamp(110px, calc(50% - var(--pw) - 44px), 250px); }
+  .nb-stage .vinyl__song { font-size: clamp(1.05rem, 1.6vw, 1.6rem); }
+}
+@media (max-width: 1099px) and (min-width: 761px) {
+  .nb-stage .vinyl__btn { width: 32px; height: 32px; } .nb-stage .vinyl__btn--play { width: 40px; height: 40px; }
+  .nb-stage .vinyl__foot { font-size: .8rem; } .nb-stage .vinyl__now { font-size: .6rem; }
+}
+@media (max-width: 760px) {
+  .nb-stage { display: flex; align-items: center; justify-content: center; gap: 12px; }
+  .nb { --pw: min(56vw, 300px); }
+  .nb-stage .vinyl { position: relative; flex: none; width: min(32vw, 200px); }
+  .nb-stage .vinyl__now { font-size: .55rem; margin-bottom: 6px; }
+  .nb-stage .vinyl__meta { margin-top: 8px; min-height: 0; }
+  .nb-stage .vinyl__song { font-size: 1.05rem; }
+  .nb-stage .vinyl__artist { font-size: .8rem; }
+  .nb-stage .vinyl__ui { gap: 4px; margin-top: 6px; }
+  .nb-stage .vinyl__btn { width: 28px; height: 28px; font-size: .45rem; } .nb-stage .vinyl__btn--play { width: 36px; height: 36px; }
+  .nb-stage .i-play { border-width: 6px 0 6px 10px; margin-left: 3px; } .nb-stage .i-pause { width: 10px; height: 12px; border-width: 0 3px; }
+  .nb-stage .vinyl__bar { margin-top: 8px; width: 90%; }
+  .nb-stage .vinyl__foot { font-size: .72rem; line-height: 1.25; }
+  .nb-stage .vinyl__label { box-shadow: 0 0 0 3px rgba(244,194,215,.55); }
+  .nb-stage .vinyl__brand { font-size: .5rem; translate: 0 -5px; } .nb-stage .vinyl__side, .nb-stage .vinyl__n { font-size: .4rem; }
+}
+@media (max-width: 760px) {
+  .nb__cover .label { font-size: .5rem; white-space: nowrap; }
+  .nb__label { top: 13%; }
+  .nb__cover-t { font-size: calc(var(--pw) * .13); }
+  .nb__label .nb__logo svg { width: calc(var(--pw) * .58); }
+}
+@media (max-width: 1099px) and (min-width: 761px) {
+  .nb, .nb-stage { --pw: 28vw; }
+  .nb-stage .vinyl { left: calc(50% + var(--pw) + 18px); width: calc(50% - var(--pw) - 34px); }
+}
