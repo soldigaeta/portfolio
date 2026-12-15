@@ -1757,3 +1757,18 @@ html.suave { scroll-behavior: auto; }
   .nb, .nb-stage { --pw: 28vw; }
   .nb-stage .vinyl { left: calc(50% + var(--pw) + 18px); width: calc(50% - var(--pw) - 34px); }
 }
+
+/* v45 · link al juego en el menú; en celular dice "Play" para que entre */
+@media (max-width: 480px) {
+  .site-header .nav ul { gap: 6px; }
+}
+@media (max-width: 400px) {
+  .site-header .nav a, .site-header .nav button { font-size: .62rem; }
+}
+
+/* v46 · en celular, "Dress me up" va en dos renglones para que el menú entre */
+@media (max-width: 480px) {
+  html[lang="en"] .site-header a[data-game] { white-space: normal; display: inline-block; width: 6.2em; line-height: 1.05; text-align: center; vertical-align: middle; }
+}
+@media (max-width: 480px) { html[lang="en"] .site-header a[data-game] { width: 4.9em; } html[lang="en"] .site-header .nav ul { gap: 4px; } }
+@media (max-width: 480px) { .site-header .nav ul { gap: 4px; } }

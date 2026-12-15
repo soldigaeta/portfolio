@@ -12,7 +12,7 @@
   document.documentElement.lang = LANG;
 
   var PARES = [
-    ['Producción', 'Production'], ['Modelaje', 'Modeling'], ['Sobre mí', 'About me'], ['Contacto', 'Contact'], ['Producción de moda', 'Fashion production'],
+    ['Producción', 'Production'], ['Vestime', 'Dress me up'], ['Modelaje', 'Modeling'], ['Sobre mí', 'About me'], ['Contacto', 'Contact'], ['Producción de moda', 'Fashion production'],
     ['de', 'of'], ['Directora creativa & productora de moda', 'Creative director & Fashion producer'], ['Directora creativa & productora de moda', 'Creative director & fashion producer'],
     ['abrime!', 'open me!'], ['pasá las hojas!', 'flip the pages!'],
     ['Tocá el diario para abrirlo', 'Tap the diary to open it'],

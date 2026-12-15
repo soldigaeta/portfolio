@@ -66,7 +66,7 @@
     function li(href, text, current, extra) { return '<li><a class="link-underline" href="' + href + '"' + (current ? ' aria-current="true"' : '') + (extra || '') + '>' + text + '</a></li>'; }
     el.className = 'site-header';
     el.innerHTML =
-      '<nav class="nav nav--left" aria-label="Portfolio"><ul>' + li('produccion.html', 'Production', cat === 'produccion') + li('modelaje.html', 'Modeling', cat === 'modelaje') + li('journal.html', 'Journal', PAGE === 'journal') + '</ul></nav>' +
+      '<nav class="nav nav--left" aria-label="Portfolio"><ul>' + li('produccion.html', 'Production', cat === 'produccion') + li('modelaje.html', 'Modeling', cat === 'modelaje') + li('journal.html', 'Journal', PAGE === 'journal') + li('juego.html', 'Dress me up', PAGE === 'juego', ' data-game') + '</ul></nav>' +
       '<a class="brand" href="index.html" aria-label="Sol Di Gaeta — inicio">' + LOGO + '</a>' +
       '<nav class="nav nav--right" aria-label="Sobre mí y contacto"><ul>' + li('about.html', 'About me', PAGE === 'about') + li(CV_URL, 'CV', false, ' target="_blank" rel="noopener"') + li('#contacto', 'Contact') +
         // botón de idioma (idioma.js): muestra el idioma al que cambia

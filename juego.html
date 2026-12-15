@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vestime — Sol Di Gaeta</title>
+  <meta name="description" content="Vestime: un minijuego para vestir a Sol Di Gaeta y descubrir qué rol le toca, modelo, estilista, productora, directora creativa o content creator.">
+  <meta name="theme-color" content="#110d0f">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sol Di Gaeta">
+  <meta property="og:title" content="Vestime — Sol Di Gaeta">
+  <meta property="og:description" content="Vestí a Sol y descubrí qué rol le toca.">
+  <meta property="og:image" content="https://fascinating-genie-83cc32.netlify.app/assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/logo/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/logo/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/logo/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/juego.css">
+</head>
+<body data-page="juego">
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="contenido" class="du-page">
+    <h1 class="visually-hidden" data-en="Dress me up">Vestime</h1>
+
+    <div class="du-win" id="dressup">
+      <div class="du-bar" aria-hidden="true"><span class="du-bar__t" data-en="dress_me_up.exe">vestime.exe</span><span class="du-bar__b"><i>_</i><i>&#9633;</i><i>&#215;</i></span></div>
+      <p class="du-menu"><span aria-hidden="true">File</span><span aria-hidden="true">Edit</span><span aria-hidden="true">Look</span><span aria-hidden="true">Closet</span><button class="du-help" type="button" data-en="Help">Ayuda</button></p>
+      <div class="du-body">
+
+        <aside class="du-card" aria-label="Ficha">
+          <div class="du-card__in">
+            <p class="du-card__name">Sol Di Gaeta</p>
+            <div class="du-face"></div>
+            <dl class="du-card__dl">
+              <div><dt>Studies</dt><dd>Diseño y Gestión de Estéticas para la Moda · UADE</dd></div>
+              <div><dt>Languages</dt><dd>Español · Inglés C1 · Japonés</dd></div>
+              <div><dt data-en="Today's job">Today's job</dt><dd><b class="du-job" aria-live="polite">?</b></dd></div>
+            </dl>
+            <div class="du-found"><p class="label" data-en="Jobs found">Roles descubiertos</p><ul class="du-found__l"></ul></div>
+          </div>
+          <div class="du-progress"><span class="du-dots" aria-hidden="true"></span><span class="du-count label"></span></div>
+        </aside>
+
+        <div class="du-stage">
+          <svg class="du-doll" viewBox="60 20 180 600" role="img" aria-label="Muñeca de Sol con el look elegido"></svg>
+          <span class="du-pedestal" aria-hidden="true"></span>
+        </div>
+
+        <div class="du-closet">
+          <div class="du-tabs" role="tablist" aria-label="Placard"></div>
+          <div class="du-items"></div>
+          <div class="du-actions">
+            <button class="du-btn du-random" type="button">Random</button>
+            <button class="du-btn du-reset" type="button" data-en="Undress">Sacar todo</button>
+            <button class="du-btn du-btn--go du-ready" type="button" data-en="Done!">¡Listo!</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="du-intro" id="du-intro">
+        <div class="du-intro__card">
+          <p class="label">Mini game</p>
+          <p class="du-intro__t" data-en="Dress me up">Vestime</p>
+          <p class="du-intro__s" data-en="Dress me up and find out which job I get today">Vestime y descubrí qué rol me toca hoy</p>
+          <ol class="du-howto">
+            <li data-en="Pick clothes from each tab: tops, bottoms, shoes, hair and extras.">Elegí ropa de cada pestaña: tops, abajo, zapatos, pelo y extras.</li>
+            <li data-en="Every piece adds points to a job. Depending on how you mix them, I become a model, stylist, fashion producer, creative director or content creator.">Cada prenda suma puntos para un rol. Según cómo combines, me toca ser modelo, estilista, productora, directora creativa o content creator.</li>
+            <li data-en="Hit Done! to see the job. Try different combinations and find all five.">Tocá ¡Listo! para ver el rol. Probá combinaciones distintas y encontrá los cinco.</li>
+          </ol>
+          <button class="du-play" type="button">Play the game <span aria-hidden="true">&#9654;</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="du-result" id="du-result" hidden role="dialog" aria-modal="true" aria-labelledby="du-res-role">
+      <div class="du-res__win">
+        <div class="du-bar"><span class="du-bar__t">your_look.jpg</span><button class="du-x" type="button" aria-label="Cerrar">&#215;</button></div>
+        <div class="du-res__body">
+          <div class="du-res__doll"></div>
+          <div class="du-res__txt">
+            <p class="label" data-en="Your look says…">Tu look dice…</p>
+            <p class="du-res__role" id="du-res-role"></p>
+            <p class="du-res__t"></p>
+            <ul class="du-res__list"></ul>
+            <p class="du-res__found"></p>
+            <a class="btn btn--dark du-res__go" href="#"></a>
+            <div class="du-res__more">
+              <button class="du-btn du-res__again" type="button" data-en="Play again">Jugar de nuevo</button>
+              <button class="du-btn du-res__save" type="button" data-en="Save look">Guardar look</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="contacto" class="contact">
+    <noscript>
+      <h2>Contact</h2>
+      <p><a href="mailto:soldigaeta03@gmail.com">soldigaeta03@gmail.com</a> · <a href="https://www.instagram.com/myprettyremains/">@myprettyremains</a> · <a href="tel:+5491124863131">+54 9 11 2486-3131</a></p>
+    </noscript>
+  </footer>
+
+  <script src="assets/js/logo.js"></script>
+  <script src="assets/js/logo-trazo.js"></script>
+  <script src="assets/js/dimensiones.js"></script>
+  <script src="assets/js/proyectos.js"></script>
+  <script src="assets/js/idioma.js"></script>
+  <script src="assets/js/garabatos.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/juego.js"></script>
+</body>
+</html>
