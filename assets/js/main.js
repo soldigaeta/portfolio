@@ -299,16 +299,29 @@
     var cut = d.indexOf('. ');
     return cut > 0 && cut < 260 ? d.slice(0, cut + 1) : d.slice(0, d.lastIndexOf(' ', 220)) + '…';
   }
-  // v54 · el Journal va con los demás proyectos, como una revista (antes tenía su solapa en el menú)
-  function journalCard(n) {
-    return '<a class="vc vc--mag" href="journal.html">' +
-      '<span class="vc__arch vc__mag"><img src="assets/img/journal/star/tapa.jpg" alt="" loading="lazy" decoding="async">' +
-        '<span class="vc__mast">Journal</span>' +
-        '<span class="vc__lines" aria-hidden="true"><i>The Body</i><i>Star</i><i>Dr. Martens x Chopova Lowena</i></span>' +
-        '<span class="vc__issue" aria-hidden="true">nº 01</span></span>' +
-      '<span class="vc__tag"><span class="vc__t">Journal</span><span class="vc__meta">Nº ' + pad(n) + ' · 2026</span></span></a>';
-  }
-  function renderCategory() {
+  // v55 · el Journal va arriba en Producción, como una sección tipo newsletter (antes: tapa de revista al final del tablero)
+  function renderNewsletter(board) {
+    var en = window.LANG === 'en';
+    var notas = [
+      ['the-body', 'the-body/digicam.jpg', 'Costume debrief nº 01', 'The Body', ''],
+      ['star', 'star/tapa.jpg', 'Shoot study nº 01', 'Star', ''],
+      ['drop', 'drop/campana.jpg', 'New drop nº 01', 'Dr. Martens x Chopova Lowena', 'object-position:50% 30%']
+    ];
+    var s = document.createElement('section');
+    s.className = 'news'; s.setAttribute('aria-labelledby', 'news-t');
+    s.innerHTML =
+      '<div class="news__paper">' +
+        '<div class="news__top"><span class="label">Newsletter</span><span class="label">Archive · nº 01 · 2026</span></div>' +
+        '<h2 class="news__t" id="news-t"><a href="journal.html">Journal</a></h2>' +
+        '<p class="news__s">' + (en ? 'What I look at, read and study from fashion. Costume, image and production, explained.' : 'Lo que miro, leo y estudio de la moda. Vestuario, imagen y producción, bien explicados.') + '</p>' +
+        '<ol class="news__list">' + notas.map(function (n) {
+          return '<li><a href="journal.html#' + n[0] + '"><span class="news__img"><img src="assets/img/journal/' + n[1] + '" alt="" loading="lazy" decoding="async"' + (n[4] ? ' style="' + n[4] + '"' : '') + '></span>' +
+            '<span class="label">' + n[2] + '</span><b>' + n[3] + '</b><span class="news__more">Read →</span></a></li>';
+        }).join('') + '</ol>' +
+        '<a class="btn news__go" href="journal.html">' + (en ? 'Open the journal →' : 'Abrir el journal →') + '</a>' +
+      '</div>';
+    board.parentNode.insertBefore(s, board);
+  }  function renderCategory() {
     var board = $('#board');
     if (!board) return;
     var cat = document.body.getAttribute('data-cat');
@@ -324,11 +337,12 @@
       return '<a class="vc" href="' + projectUrl(p) + '">' +
         '<span class="vc__arch">' + imgTag(p.slug, p.portada || photos(p)[0], { size: 'sm', sizes: '(max-width: 680px) 45vw, 190px', alt: '' }) + '</span>' +
         '<span class="vc__tag"><span class="vc__t">' + esc(p.titulo) + '</span><span class="vc__meta">Nº ' + pad(i + 1) + ' · ' + p.anio + '</span></span></a>';
-    }).join('') + (cat === 'produccion' ? journalCard(list.length + 1) : '');
+    }).join('');
     layoutVine(board);
     var vt; window.addEventListener('resize', function () { clearTimeout(vt); vt = setTimeout(function () { layoutVine(board); }, 120); });
     if (document.fonts && document.fonts.load) document.fonts.load('400 20px "Beth Ellen"').then(function () { layoutVine(board); });
     renderReel(list, cat);
+    if (cat === 'produccion') renderNewsletter(board);
   }
 
   /* ---------- Enredadera del tablero (v25) ----------
