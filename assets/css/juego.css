@@ -200,7 +200,8 @@
 .du-doll, .du-face { position: relative; overflow: hidden; contain: layout paint; }
 .du-doll__in { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
 .du-doll__in img { position: absolute; display: block; max-width: none; margin: 0; pointer-events: none; user-select: none; -webkit-user-drag: none; }
-.du-doll__in img[hidden] { display: none; }
+.du-doll__in img { will-change: opacity; }
+.du-doll__in img[hidden] { display: block; visibility: hidden; }   /* oculta pero ya pintada: aparece al instante */
 .du-doll.is-pop { will-change: scale; }
 /* v51: las instrucciones flotan sobre toda la pantalla y nunca quedan cortadas por la sección de abajo */
 .du-intro { position: fixed; inset: 0; z-index: 1000; overflow-y: auto; overscroll-behavior: contain; place-items: center; padding: 72px 16px 24px; }
