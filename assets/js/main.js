@@ -66,7 +66,7 @@
     function li(href, text, current, extra) { return '<li><a class="link-underline" href="' + href + '"' + (current ? ' aria-current="true"' : '') + (extra || '') + '>' + text + '</a></li>'; }
     el.className = 'site-header';
     el.innerHTML =
-      '<nav class="nav nav--left" aria-label="Portfolio"><ul>' + li('produccion.html', 'Production', cat === 'produccion') + li('modelaje.html', 'Modeling', cat === 'modelaje') + li('journal.html', 'Journal', PAGE === 'journal') + li('juego.html', 'Dress me up', PAGE === 'juego', ' data-game') + '</ul></nav>' +
+      '<nav class="nav nav--left" aria-label="Portfolio"><ul>' + li('produccion.html', 'Production', cat === 'produccion') + li('modelaje.html', 'Modeling', cat === 'modelaje') + li('juego.html', 'Dress me up', PAGE === 'juego', ' data-game') + '</ul></nav>' +
       '<a class="brand" href="index.html" aria-label="Sol Di Gaeta — inicio">' + LOGO + '</a>' +
       '<nav class="nav nav--right" aria-label="Sobre mí y contacto"><ul>' + li('about.html', 'About me', PAGE === 'about') + li(CV_URL, 'CV', false, ' target="_blank" rel="noopener"') + li('#contacto', 'Contact') +
         // botón de idioma (idioma.js): muestra el idioma al que cambia
@@ -262,6 +262,34 @@
     build(null);
   }
 
+  /* v54 · ventanita "vestime.exe" al lado del cuaderno: invita al juego (pedido de Sol) */
+  function renderPlayPop() {
+    var stage = $('#destacados .nb-stage');
+    if (!stage) return;
+    try { if (sessionStorage.getItem('playPop') === 'no') return; } catch (e) {}
+    var en = window.LANG === 'en';
+    var pop = document.createElement('div');
+    pop.className = 'play-pop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Mini game');
+    pop.innerHTML =
+      '<div class="play-pop__bar"><span>vestime.exe</span><button class="play-pop__x" type="button" aria-label="' + (en ? 'Close' : 'Cerrar') + '">×</button></div>' +
+      '<div class="play-pop__body"><span class="label">Mini game</span><span class="play-pop__t">' + (en ? 'Dress me up' : 'Vestime') + '</span>' +
+      '<p class="play-pop__s">' + (en ? 'Dress me up and find out which job I get today' : 'Vestime y descubrí qué rol me toca hoy') + '</p>' +
+      '<a class="play-pop__go" href="juego.html">Play the game ▶</a></div>';
+    document.body.appendChild(pop);
+    $('.play-pop__x', pop).addEventListener('click', function () {
+      pop.classList.remove('is-in'); setTimeout(function () { pop.remove(); }, 400);
+      try { sessionStorage.setItem('playPop', 'no'); } catch (e) {}
+    });
+    // flota en la pantalla mientras se ve el cuaderno; al salir de esa parte se esconde
+    var tm;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        clearTimeout(tm); var on = es[0].isIntersecting;
+        tm = setTimeout(function () { pop.classList.toggle('is-in', on); }, on ? 600 : 0);
+      }, { threshold: 0, rootMargin: '-30% 0px -30% 0px' }).observe(stage);
+    } else pop.classList.add('is-in');
+  }
+
   /* ==========================================================================
      PÁGINAS DE CATEGORÍA (collage tipo "proyect")
      ========================================================================== */
@@ -270,6 +298,15 @@
     if (d.length <= 230) return d;
     var cut = d.indexOf('. ');
     return cut > 0 && cut < 260 ? d.slice(0, cut + 1) : d.slice(0, d.lastIndexOf(' ', 220)) + '…';
+  }
+  // v54 · el Journal va con los demás proyectos, como una revista (antes tenía su solapa en el menú)
+  function journalCard(n) {
+    return '<a class="vc vc--mag" href="journal.html">' +
+      '<span class="vc__arch vc__mag"><img src="assets/img/journal/star/tapa.jpg" alt="" loading="lazy" decoding="async">' +
+        '<span class="vc__mast">Journal</span>' +
+        '<span class="vc__lines" aria-hidden="true"><i>The Body</i><i>Star</i><i>Dr. Martens x Chopova Lowena</i></span>' +
+        '<span class="vc__issue" aria-hidden="true">nº 01</span></span>' +
+      '<span class="vc__tag"><span class="vc__t">Journal</span><span class="vc__meta">Nº ' + pad(n) + ' · 2026</span></span></a>';
   }
   function renderCategory() {
     var board = $('#board');
@@ -287,7 +324,7 @@
       return '<a class="vc" href="' + projectUrl(p) + '">' +
         '<span class="vc__arch">' + imgTag(p.slug, p.portada || photos(p)[0], { size: 'sm', sizes: '(max-width: 680px) 45vw, 190px', alt: '' }) + '</span>' +
         '<span class="vc__tag"><span class="vc__t">' + esc(p.titulo) + '</span><span class="vc__meta">Nº ' + pad(i + 1) + ' · ' + p.anio + '</span></span></a>';
-    }).join('');
+    }).join('') + (cat === 'produccion' ? journalCard(list.length + 1) : '');
     layoutVine(board);
     var vt; window.addEventListener('resize', function () { clearTimeout(vt); vt = setTimeout(function () { layoutVine(board); }, 120); });
     if (document.fonts && document.fonts.load) document.fonts.load('400 20px "Beth Ellen"').then(function () { layoutVine(board); });
@@ -1064,7 +1101,7 @@
   $$('[data-logo]').forEach(function (el) { el.innerHTML = LOGO; });
   renderHeader();
   renderContact();
-  if (PAGE === 'home') { renderIndex(); renderNotebook(); renderAbout(); }
+  if (PAGE === 'home') { renderIndex(); renderNotebook(); renderPlayPop(); renderAbout(); }
   if (PAGE === 'about') renderAboutPage();
   if (PAGE === 'categoria') renderCategory();
   if (PAGE === 'proyecto') renderProject();
