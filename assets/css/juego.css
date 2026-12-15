@@ -167,3 +167,32 @@
 .du-intro { place-items: start center; padding-top: 56px; } @media (max-width: 700px) { .du-intro { padding-top: 30px; } }
 .du-result { z-index: 1000; }
 @media (max-width: 700px) { .du-res__doll { width: 150px; margin-inline: auto; } }
+
+/* v47 · en compu el juego entra entero en la pantalla: todo se acomoda al alto de la ventana */
+@media (min-width: 701px) {
+  .du-page { padding-top: 18px; padding-bottom: 28px; }
+  .du-body { --alto: clamp(360px, calc(100vh - 76px - 36px - 112px), 640px); align-items: start; }
+  .du-stage { min-height: 0; height: var(--alto); }
+  .du-doll { height: 100%; }
+  .du-card { height: var(--alto); overflow: auto; scrollbar-width: thin; }
+  .du-closet { max-height: var(--alto); overflow: auto; scrollbar-width: thin; }
+}
+@media (min-width: 701px) and (max-height: 820px) {
+  .du-bar { padding-block: 5px; }
+  .du-card .du-face { width: 92px; height: 92px; }
+  .du-card dl { font-size: .72rem; }
+  .du-item__c { width: 80px; height: 80px; padding: 9px; }
+}
+@media (min-width: 701px) {
+  .du-body { grid-template-columns: 240px calc(var(--alto) * .8) minmax(300px, 1fr); }
+  .du-stage { width: calc(var(--alto) * .8); }
+}
+@media (min-width: 701px) and (max-width: 1100px) {
+  .du-body { grid-template-columns: calc(var(--alto) * .8) minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .du-stage { grid-column: 1; grid-row: 1 / span 2; }
+  .du-card { grid-column: 2; grid-row: 1; height: auto; max-height: calc(var(--alto) * .42); }
+  .du-closet { grid-column: 2; grid-row: 2; max-height: calc(var(--alto) * .56); }
+  .du-card .du-face { display: none; }
+}
+@media (min-width: 701px) and (max-width: 1100px) { .du-body { grid-template-rows: auto auto; align-content: start; height: calc(var(--alto) + 36px); } .du-closet { max-height: calc(var(--alto) * .58 - 18px); } }
+@media (min-width: 701px) { .du-actions { position: sticky; bottom: 0; z-index: 2; background: var(--c1); padding-block: 8px 2px; } }

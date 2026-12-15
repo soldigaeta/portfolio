@@ -1,5 +1,5 @@
 /* v46 · Vestime / Dress me up: minijuego para vestir a la muñeca de Sol.
-   Dibujos de Sol: personaje base sin ropa, en ropa interior blanca y descalza (assets/img/juego/sol-base.png) y su ropa recortada de su hoja (assets/img/juego/ropa/*.png).
+   Dibujos de Sol: personaje base sin ropa, en ropa interior blanca y descalza (assets/img/juego/sol-base.jpg) y su ropa recortada de su hoja (assets/img/juego/ropa/*.png).
    sol-pelo.png = mechones de adelante sacados del mismo dibujo, para que el pelo quede por encima de los tops.
    Cada prenda suma puntos a un rol; al terminar sale el rol: modelo, estilista, productora, directora creativa o content creator.
    (La versión anterior con dibujos de Claude quedó en juego-dress-up/_juego-version-dibujo-claude.js) */
@@ -24,13 +24,13 @@
     { id: 'corset', cat: 'top', es: 'Corset negro', en: 'Black corset', r: { di: 3, es: 1 }, p: [['corset', 344, 290, 176, 224, 'top']] },
     { id: 'tee', cat: 'top', es: 'Baby tee pretty', en: '"pretty" baby tee', r: { cc: 3, mo: 1 }, p: [['tee', 317, 278, 230, 218, 'top']] },
     { id: 'blazer', cat: 'top', es: 'Blazer corto', en: 'Cropped blazer', r: { pr: 3, di: 1 }, p: [['blazer', 314, 276, 235, 292, 'top']] },
-    { id: 'lunares', cat: 'top', es: 'Top de lunares', en: 'Polka dot top', r: { es: 3, cc: 1 }, p: [['lunares', 339, 276, 186, 204, 'top']] },
+    { id: 'lunares', cat: 'top', es: 'Top de lunares', en: 'Polka dot top', r: { es: 3, cc: 1 }, p: [['lunares', 335, 262, 194, 214, 'top']] },
 
-    { id: 'tableada', cat: 'bottom', es: 'Mini tableada', en: 'Pleated mini', r: { es: 2, mo: 2 }, p: [['tableada', 310, 440, 245, 190, 'bottom']] },
-    { id: 'jean', cat: 'bottom', es: 'Jean oxford', en: 'Flared jeans', r: { cc: 3, pr: 1 }, p: [['jean', 332, 430, 200, 660, 'long']] },
-    { id: 'volados', cat: 'bottom', es: 'Falda de volados', en: 'Ruffle skirt', r: { di: 2, mo: 2 }, p: [['volados', 307, 430, 250, 223, 'bottom']] },
-    { id: 'cargo', cat: 'bottom', es: 'Cargo negro', en: 'Black cargo pants', r: { pr: 3 }, p: [['cargo', 330, 430, 205, 590, 'long']] },
-    { id: 'tutu', cat: 'bottom', es: 'Mini de lunares', en: 'Polka dot mini', r: { mo: 3, di: 1 }, p: [['tutu', 307, 445, 250, 183, 'bottom']] },
+    { id: 'tableada', cat: 'bottom', es: 'Mini tableada', en: 'Pleated mini', r: { es: 2, mo: 2 }, p: [['tableada', 327, 461, 210, 163, 'bottom']] },
+    { id: 'jean', cat: 'bottom', es: 'Jean oxford', en: 'Flared jeans', r: { cc: 3, pr: 1 }, p: [['jean', 332, 462, 200, 616, 'long']] },
+    { id: 'volados', cat: 'bottom', es: 'Falda de volados', en: 'Ruffle skirt', r: { di: 2, mo: 2 }, p: [['volados', 320, 457, 225, 201, 'bottom']] },
+    { id: 'cargo', cat: 'bottom', es: 'Cargo negro', en: 'Black cargo pants', r: { pr: 3 }, p: [['cargo', 331, 464, 202, 608, 'long']] },
+    { id: 'tutu', cat: 'bottom', es: 'Mini de lunares', en: 'Polka dot mini', r: { mo: 3, di: 1 }, p: [['tutu', 320, 460, 225, 165, 'bottom']] },
 
     { id: 'botas-blancas', cat: 'shoes', es: 'Botas altas blancas', en: 'White knee boots', r: { di: 2, mo: 1 }, p: [['botas-blancas', 361, 798, 153, 312, 'shoes']] },
     { id: 'ballerinas', cat: 'shoes', es: 'Ballerinas rosas', en: 'Pink ballet flats', r: { mo: 3 }, p: [['ballerinas', 373, 1030, 128, 70, 'shoes']] },
@@ -38,17 +38,17 @@
     { id: 'medias', cat: 'shoes', es: 'Medias y guillerminas', en: 'Socks & mary janes', r: { es: 3, mo: 1 }, p: [['medias', 363, 832, 148, 278, 'shoes']] },
     { id: 'botas-negras', cat: 'shoes', es: 'Botas negras', en: 'Black boots', r: { pr: 2, di: 1, cc: 1 }, p: [['botas-negras', 356, 827, 160, 284, 'shoes']] },
 
-    { id: 'hebillas', cat: 'hair', es: 'Hebillitas', en: 'Hair clips', r: { cc: 2, mo: 1 }, p: [['hebillas', 452, 118, 58, 50, 'hair']] },
-    { id: 'vincha', cat: 'hair', es: 'Vincha rosa', en: 'Pink headband', r: { mo: 2, es: 1 }, p: [['vincha', 345, 72, 175, 118, 'hair']] },
-    { id: 'mono', cat: 'hair', es: 'Moño negro', en: 'Black bow', r: { di: 2, es: 1 }, p: [['mono', 452, 55, 100, 90, 'hair']] },
-    { id: 'lily', cat: 'hair', es: 'Lily rosa', en: 'Pink lily', r: { es: 3 }, p: [['lily', 452, 132, 88, 91, 'hair']] },
-    { id: 'auris', cat: 'hair', es: 'Auriculares', en: 'Headphones', r: { pr: 2, cc: 1 }, p: [['auris', 332, 62, 200, 176, 'hair']] },
+    { id: 'hebillas', cat: 'hair', es: 'Hebillitas', en: 'Hair clips', r: { cc: 2, mo: 1 }, p: [['hebillas', 462, 96, 48, 42, 'hair']] },
+    { id: 'vincha', cat: 'hair', es: 'Vincha rosa', en: 'Pink headband', r: { mo: 2, es: 1 }, p: [['vincha', 351, 64, 152, 98, 'hair']] },
+    { id: 'mono', cat: 'hair', es: 'Moño negro', en: 'Black bow', r: { di: 2, es: 1 }, p: [['mono', 442, 72, 78, 70, 'hair']] },
+    { id: 'lily', cat: 'hair', es: 'Lily rosa', en: 'Pink lily', r: { es: 3 }, p: [['lily', 467, 106, 62, 64, 'hair']] },
+    { id: 'auris', cat: 'hair', es: 'Auriculares', en: 'Headphones', r: { pr: 2, cc: 1 }, p: [['auris', 334, 60, 196, 168, 'hair']] },
 
-    { id: 'camara', cat: 'extra', es: 'Cámara digital', en: 'Digicam', r: { cc: 4 }, p: [['camara', 505, 580, 95, 82, 'hand']] },
-    { id: 'clipboard', cat: 'extra', es: 'Clipboard y walkie', en: 'Clipboard & walkie', r: { pr: 4 }, p: [['clipboard', 290, 570, 62, 76, 'hand'], ['walkie', 532, 590, 18, 37, 'hand']] },
+    { id: 'camara', cat: 'extra', es: 'Cámara digital', en: 'Digicam', r: { cc: 4 }, p: [['camara', 503, 584, 78, 67, 'hand']] },
+    { id: 'clipboard', cat: 'extra', es: 'Clipboard y walkie', en: 'Clipboard & walkie', r: { pr: 4 }, p: [['clipboard', 309, 584, 54, 66, 'hand'], ['walkie', 519, 598, 21, 43, 'hand']] },
     { id: 'cinta', cat: 'extra', es: 'Cinta métrica', en: 'Measuring tape', r: { es: 4 }, p: [['cinta', 394, 262, 76, 262, 'chest']] },
-    { id: 'moodboard', cat: 'extra', es: 'Cuaderno de mood', en: 'Moodboard notebook', r: { di: 4 }, p: [['moodboard', 515, 520, 80, 137, 'hand']] },
-    { id: 'lentes', cat: 'extra', es: 'Lentes y cartera', en: 'Sunglasses & bag', r: { mo: 4 }, p: [['lentes', 380, 175, 100, 36, 'face'], ['cartera', 470, 300, 95, 211, 'hand']], thumb: 'cartera' }
+    { id: 'moodboard', cat: 'extra', es: 'Cuaderno de mood', en: 'Moodboard notebook', r: { di: 4 }, p: [['moodboard', 507, 556, 66, 113, 'hand']] },
+    { id: 'lentes', cat: 'extra', es: 'Lentes y cartera', en: 'Sunglasses & bag', r: { mo: 4 }, p: [['lentes', 382, 150, 100, 36, 'face'], ['cartera', 462, 282, 88, 196, 'hand']], thumb: 'cartera' }
   ];
   var BY = {}; ITEMS.forEach(function (it) { BY[it.id] = it; });
   var ORDEN = ['shoes', 'long', 'bottom', 'top', 'chest', 'pelo', 'hair', 'face', 'hand'];
@@ -67,9 +67,10 @@
   var puesto = { top: null, bottom: null, shoes: null, hair: null, extra: null }, ultimo = null;
   // lista ordenada de capas: [archivo, x, y, w, h]
   function lista() {
-    var piezas = [], out = [['sol-base.png', 0, 0, W, H]];
+    var piezas = [], out = [['sol-base.jpg', 0, 0, W, H]];
     Object.keys(puesto).forEach(function (c) { var it = BY[puesto[c]]; if (it) it.p.forEach(function (p) { piezas.push(p); }); });
     ORDEN.forEach(function (capa) {
+      if (capa === 'long' && puesto.bottom) out.push(['sol-sinshort.png', 0, 0, W, H]);   // el short blanco pasa a piel debajo de polleras y pantalones
       if (capa === 'shoes' && puesto.shoes) out.push(['sol-pies.png', 0, 0, W, H]);   // papel encima de los deditos, para que no asomen entre los zapatos
       if (capa === 'pelo') { if (puesto.top || puesto.extra === 'cinta') out.push(['sol-pelo.png', 0, 0, W, H]); return; }
       piezas.forEach(function (p) { if (p[5] === capa) out.push(['ropa/' + p[0] + '.png', p[1], p[2], p[3], p[4]]); });
@@ -183,12 +184,12 @@
     var vb = VB.split(' ').map(Number), k = 2, c = document.createElement('canvas');
     c.width = vb[2] * k; c.height = vb[3] * k;
     var g = c.getContext('2d'), ls = lista(), n = 0;
-    var ims = ls.map(function (l) { var im = new Image(); im.onload = listo; im.src = IMG + l[0]; return im; });
+    var ims = ls.map(function (l) { var im = new Image(); im.onload = listo; im.onerror = listo; im.src = IMG + l[0]; return im; });
     function listo() {
       if (++n < ims.length) return;
       g.scale(k, k); g.translate(-vb[0], -vb[1]);
       ls.forEach(function (l, i) {
-        g.drawImage(ims[i], l[1], l[2], l[3], l[4]);
+        if (ims[i].naturalWidth) g.drawImage(ims[i], l[1], l[2], l[3], l[4]);
       });
       var a = document.createElement('a'); a.download = 'look-sol-di-gaeta.png'; a.href = c.toDataURL('image/png'); a.click();
     }
@@ -206,6 +207,11 @@
   // Ayuda: vuelve a abrir las instrucciones
   var help = $('.du-help');
   if (help && intro) help.addEventListener('click', function () { intro.hidden = false; intro.classList.remove('is-out'); intro.querySelector('.du-play').focus(); });
+
+  // precarga de todas las capas, para que al tocar una prenda aparezca al instante
+  var precarga = ['sol-pelo.png', 'sol-pies.png', 'sol-sinshort.png'];
+  ITEMS.forEach(function (it) { it.p.forEach(function (p) { precarga.push('ropa/' + p[0] + '.png'); }); });
+  window.addEventListener('load', function () { precarga.forEach(function (s) { var im = new Image(); im.src = IMG + s; }); });
 
   pintarFound(); pintarTabs(); pintar();
 })();
