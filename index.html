@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sol Di Gaeta — Creative director &amp; Fashion producer</title>
+  <meta name="description" content="Portfolio de Sol Di Gaeta: producción de moda, dirección creativa, estilismo y construcción de universos visuales. Buenos Aires.">
+  <meta name="theme-color" content="#110d0f">
+  <!-- Imagen para compartir con la URL completa de Netlify: si cambia el dominio, actualizar en todas las páginas -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sol Di Gaeta">
+  <meta property="og:title" content="Sol Di Gaeta — Creative director & Fashion producer">
+  <meta property="og:description" content="Producción de moda, dirección creativa, estilismo y construcción de universos visuales.">
+  <meta property="og:image" content="https://fascinating-genie-83cc32.netlify.app/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es_AR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/logo/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/logo/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/logo/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/beth-ellen-400-latin.woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#inicio">Ir al contenido</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="contenido">
+
+    <!-- 1 · INICIO: logo al centro sobre renglones -->
+    <section class="sec hero hero--video" id="inicio" aria-labelledby="hero-title">
+      <!-- v36 · video mixed media de fondo (cuadros impresos e intervenidos a mano); vertical en celulares -->
+      <div class="hero__video" aria-hidden="true">
+        <video autoplay muted loop playsinline preload="auto" poster="assets/video/mixed-media-poster.jpg" data-poster-v="assets/video/mixed-media-poster-vertical.jpg">
+          <source src="assets/video/mixed-media-vertical.mp4" type="video/mp4" media="(max-aspect-ratio: 4/5)">
+          <source src="assets/video/mixed-media.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="hero__center">
+        <!-- v37 · sólo el video, el logo nuevo (se escribe solo) y el rol; sin estampilla, sin "Portfolio" y sin botones -->
+        <h1 id="hero-title" class="hero__logo"><span class="visually-hidden">Sol Di Gaeta</span><span data-logo></span></h1>
+        <p class="hero__line"><span class="hero__role">Creative director &amp; Fashion producer</span></p>
+      </div>
+    </section>
+    <!-- 2 · PROYECTOS DESTACADOS: protagonista. Diario cerrado (refs "DIARIO 1/2") que se abre y se hojea (ref "Cake Social") -->
+    <section class="sec nb-section" id="destacados" aria-labelledby="dest-title" tabindex="-1">
+      <div class="sec__head"><h2 class="sec__title" id="dest-title" data-es="Proyectos <span class='hl'>destacados</span>">Featured <span class="hl">projects</span></h2><span class="ad ad-17" aria-hidden="true" style="color:var(--ink)"></span></div>
+      <p class="scrawl nb-scrawl" style="left:max(2%, calc(50% - 640px));top:44%"><span class="nb-scrawl__t">open me!</span> <span class="dd" data-dd="arrow" style="rotate:20deg"></span></p>
+      <div class="nb-stage">        <div class="nb" role="group" aria-roledescription="cuaderno"></div>
+      </div>
+      <div class="nb-ui">
+        <button class="nb-btn nb-prev" type="button" aria-label="Proyecto anterior">←</button>
+        <span class="nb-count label" aria-live="polite"></span>
+        <button class="nb-btn nb-next" type="button" aria-label="Proyecto siguiente">→</button>
+      </div>
+      <p class="nb-hint">Tocá las páginas, usá las flechas o deslizá para pasar las hojas</p>
+      <!-- v42 · vinilo que gira con la playlist (refs discos rosa y negro) + estrellas para jugar -->
+      <div class="vinyl" id="vinilo" role="region" aria-label="Playlist">
+        <p class="label vinyl__now">Now playing</p>
+        <div class="vinyl__disc" aria-hidden="true">
+          <div class="vinyl__spin"><div class="vinyl__label"><span class="vinyl__brand">myprettyremains</span><span class="vinyl__side">Side A</span><span class="vinyl__n"></span></div></div>
+          <span class="vinyl__sheen"></span>
+        </div>
+        <p class="vinyl__meta" aria-live="polite"><b class="vinyl__song"></b><span class="vinyl__artist"></span></p>
+        <div class="vinyl__ui">
+          <button class="vinyl__btn" type="button" data-v="prev" aria-label="Canción anterior">&#9664;&#9664;</button>
+          <button class="vinyl__btn vinyl__btn--play" type="button" data-v="play" aria-label="Reproducir"><span class="i-play"></span></button>
+          <button class="vinyl__btn" type="button" data-v="next" aria-label="Canción siguiente">&#9654;&#9654;</button>
+        </div>
+        <div class="vinyl__bar" aria-hidden="true"><i></i></div>
+        <p class="vinyl__foot"><span class="vinyl__state" data-en="30-second preview">Fragmento de 30 segundos</span> · <a class="vinyl__play" href="#" target="_blank" rel="noopener"><span class="vinyl__play-t">entera en Spotify</span> ↗</a></p>
+      </div>
+      <div class="stars" aria-hidden="true"></div>
+      <p class="stars__hint" aria-hidden="true" data-en="tap the background to throw stars">tocá el fondo para tirar estrellas</p>    </section>
+
+    <!-- 3 · SOBRE MÍ: DNI chico (tamaño documento) + What i do corto; la versión completa está en about.html (pedido del profe) -->
+    <section class="sec about" id="sobre-mi" aria-labelledby="about-title">
+      <span class="hem" aria-hidden="true"></span>
+      <h2 id="about-title" class="visually-hidden">About me</h2>
+      <div class="about__grid">
+        <article class="idcard idcard--mini" aria-label="Ficha de Sol Di Gaeta">
+          <a class="idcard__tab" href="assets/docs/cv-sol-di-gaeta.pdf" target="_blank" rel="noopener">Creative <b>CV</b> ↗</a>
+          <div class="idcard__top">
+            <div class="idcard__brand"><span data-logo></span></div>
+            <p class="label idcard__no">ID No. 001</p>
+          </div>
+          <p class="label idcard__holder">Creative director &amp; fashion producer</p>
+          <div class="idcard__body">
+            <figure class="idcard__photo"><img src="assets/img/retrato.jpg" width="924" height="1190" alt="Retrato de Sol Di Gaeta" loading="lazy"></figure>
+            <dl class="idcard__fields">
+              <!-- sin Specialty ni Likes: los dice el What i do de al lado (pedido de Sol: no repetir) -->
+              <div class="idcard__field"><dt>Name</dt><dd><b>Sol Di Gaeta</b></dd></div>
+              <div class="idcard__field"><dt>Studies</dt><dd>Diseño y Gestión de Estéticas para la Moda · <b>UADE</b></dd></div>
+              <div class="idcard__field"><dt>Languages</dt><dd>Español · Inglés C1 · Japonés</dd></div>
+            </dl>
+          </div>
+          <p class="label idcard__foot">Buenos Aires · Valid: <b>forever</b></p>
+          <svg class="idcard__stamp" viewBox="0 0 120 120" aria-hidden="true">
+            <defs><path id="sello" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>
+            <polygon points="60,3 100,17 117,57 103,99 60,117 18,101 3,60 18,19" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <text font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" letter-spacing="2.2" fill="currentColor"><textPath href="#sello">CREATIVE DIRECTOR · FASHION PRODUCER ·</textPath></text>
+            <text x="60" y="70" text-anchor="middle" font-family="Beth Ellen, cursive" font-size="26" fill="currentColor">Sol</text>
+          </svg>
+        </article>
+
+        <div class="whatido-mini" id="what-i-do">
+          <h2 class="whatido-mini__title" data-es="¿Qué <span class='hl'>hago?</span>">What <span class="hl">i do?</span></h2>
+          <span class="ad ad-17" aria-hidden="true" style="color:var(--c2)"></span>
+          <p data-en="My practice revolves around <b>fashion production, styling, creative direction and image-making</b>.">Mi práctica se desarrolla en torno a la <b>producción de moda, el estilismo, la dirección creativa y la construcción de imagen</b>.</p>
+          <p data-en="I love to experiment, connect different languages and build visual worlds of my own, able to <b>dress scenes, people and concepts</b>.">Me interesa experimentar, conectar lenguajes diferentes y construir universos visuales propios, capaces de <b>vestir escenas, personas y conceptos</b>.</p>
+          <span class="whatido-mini__sign">Xoxo, Sol</span>
+          <span class="ad fl-rulos" aria-hidden="true" style="position:relative;width:110px;margin-top:6px;color:var(--c2)"></span>
+          <div class="whatido-mini__actions">
+            <a class="btn btn--light" href="about.html">About me →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · PORTFOLIO COMPLETO: acceso a cada categoría -->
+    <section class="sec go" id="portfolio" aria-labelledby="go-title">
+      <h2 class="go__title" id="go-title" data-es="Mirá el <span class='hl'>portfolio</span>">See the <span class="hl">portfolio</span></h2>
+      <span class="ad ad-17" aria-hidden="true" style="color:var(--ink)"></span>
+      <div class="go__list">
+        <a class="go__card" href="produccion.html"><img src="assets/img/proyectos/pretty-ghosts/02-sm.jpg" width="1920" height="1277" alt="" loading="lazy"><span class="t-title">Fashion production</span><span class="label">Productions · fashion films · styling</span></a>
+        <a class="go__card" href="modelaje.html"><img src="assets/img/proyectos/static-angel/01-sm.jpg" width="6000" height="4000" alt="" loading="lazy"><span class="t-title">Modeling</span><span class="label">Campaigns · lookbooks · e-commerce</span></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6 · CONTACTO (referencia "contact") -->
+  <footer id="contacto" class="contact">
+    <noscript>
+      <h2>Contact</h2>
+      <p><a href="mailto:soldigaeta03@gmail.com">soldigaeta03@gmail.com</a> · <a href="https://www.instagram.com/myprettyremains/">@myprettyremains</a> · <a href="tel:+5491124863131">+54 9 11 2486-3131</a></p>
+    </noscript>
+  </footer>
+
+  <script src="assets/js/logo.js"></script>
+  <script src="assets/js/logo-trazo.js"></script>
+  <script src="assets/js/dimensiones.js"></script>
+  <script src="assets/js/proyectos.js"></script>
+  <script src="assets/js/idioma.js"></script>
+  <script src="assets/js/garabatos.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/movimiento.js"></script>
+  <script src="assets/js/vinilo.js"></script>
+  <script>/* v36: póster vertical en celulares y sin video si pidieron menos movimiento */(function(){var v=document.querySelector(".hero__video video");if(!v)return;if(matchMedia("(max-aspect-ratio: 4/5)").matches)v.poster=v.getAttribute("data-poster-v");if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause();}else{var p=v.play();if(p&&p.catch)p.catch(function(){});}})();</script>
+</body>
+</html>
